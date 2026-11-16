@@ -216,7 +216,8 @@
     "grupo": "Cargas y permisos especiales",
     "resumen": "El transporte en frío mantiene los alimentos y productos perecederos en las condiciones térmicas adecuadas desde la carga hasta la entrega. No basta…",
     "fecha": "2026-12-16",
-    "publicado": false
+    "publicado": true,
+    "publicado_el": "2026-11-16"
   },
   {
     "orden": 23,
