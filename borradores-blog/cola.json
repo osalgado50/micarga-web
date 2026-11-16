@@ -286,7 +286,8 @@
     "grupo": "Tacógrafo y estiba",
     "resumen": "NUEVA PRIORIDAD DE TRANSPORT COMPLIANCE",
     "fecha": "2027-01-13",
-    "publicado": false
+    "publicado": true,
+    "publicado_el": "2026-11-16"
   },
   {
     "orden": 30,
