@@ -256,7 +256,8 @@
     "grupo": "Mercancías peligrosas (ADR)",
     "resumen": "Si tu empresa transporta, carga, descarga, embala o expide mercancías peligrosas, necesitas controlar el cumplimiento del ADR desde el primer momento.",
     "fecha": "2027-01-01",
-    "publicado": false
+    "publicado": true,
+    "publicado_el": "2026-11-16"
   },
   {
     "orden": 27,
