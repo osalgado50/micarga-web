@@ -186,7 +186,8 @@
     "grupo": "Internacional y multimodal",
     "resumen": "Si transportas mercancías entre dos puntos de España con una empresa establecida en otro país, estás haciendo cabotaje transporte. Y tienes que…",
     "fecha": "2026-12-04",
-    "publicado": false
+    "publicado": true,
+    "publicado_el": "2026-11-16"
   },
   {
     "orden": 20,
