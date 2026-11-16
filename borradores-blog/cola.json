@@ -166,7 +166,8 @@
     "grupo": "Montar y llevar la empresa",
     "resumen": "Si conduces un camión de forma profesional, necesitas tener tu CAP de mercancías en vigor. No basta con disponer del permiso C, C+E, C1 o C1+E.",
     "fecha": "2026-11-26",
-    "publicado": false
+    "publicado": true,
+    "publicado_el": "2026-11-16"
   },
   {
     "orden": 18,
