@@ -156,7 +156,8 @@
     "grupo": "Montar y llevar la empresa",
     "resumen": "Si trabajas en el transporte de mercancías por carretera, debes controlar mucho más que la ruta y la entrega.",
     "fecha": "2026-11-22",
-    "publicado": false
+    "publicado": true,
+    "publicado_el": "2026-11-16"
   },
   {
     "orden": 17,
