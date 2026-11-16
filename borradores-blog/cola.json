@@ -276,7 +276,8 @@
     "grupo": "Mercancías peligrosas (ADR)",
     "resumen": "Si transportas mercancías peligrosas por carretera, no basta con llevar la documentación ADR, los paneles naranja y el equipamiento obligatorio.…",
     "fecha": "2027-01-09",
-    "publicado": false
+    "publicado": true,
+    "publicado_el": "2026-11-16"
   },
   {
     "orden": 29,
