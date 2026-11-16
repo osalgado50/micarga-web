@@ -266,7 +266,8 @@
     "grupo": "Mercancías peligrosas (ADR)",
     "resumen": "Si transportas mercancías peligrosas, no puedes esperar a que tu autorización ADR caduque. La formación inicial y el reciclaje ADR son obligatorios…",
     "fecha": "2027-01-05",
-    "publicado": false
+    "publicado": true,
+    "publicado_el": "2026-11-16"
   },
   {
     "orden": 28,
