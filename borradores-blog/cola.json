@@ -226,7 +226,8 @@
     "grupo": "Cargas y permisos especiales",
     "resumen": "El transporte en cisterna exige mucho más que enganchar un remolque y cargar un producto. Debes utilizar una unidad adecuada, respetar la…",
     "fecha": "2026-12-20",
-    "publicado": false
+    "publicado": true,
+    "publicado_el": "2026-11-16"
   },
   {
     "orden": 24,
