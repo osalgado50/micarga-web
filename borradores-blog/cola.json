@@ -246,7 +246,8 @@
     "grupo": "Mercancías peligrosas (ADR)",
     "resumen": "Si tu empresa transporta, carga, descarga, embala o expide mercancías peligrosas, debes revisar si estás obligada a designar un consejero de seguridad ADR.",
     "fecha": "2026-12-28",
-    "publicado": false
+    "publicado": true,
+    "publicado_el": "2026-11-16"
   },
   {
     "orden": 26,
