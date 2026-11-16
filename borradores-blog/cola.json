@@ -336,6 +336,7 @@
     "grupo": "Sanciones y controles",
     "resumen": "A partir del 5 de octubre de 2026, el documento de control administrativo deberá llevarse en formato digital. El papel dejará de ser válido para los…",
     "fecha": "2027-02-02",
-    "publicado": false
+    "publicado": true,
+    "publicado_el": "2026-11-16"
   }
 ]
