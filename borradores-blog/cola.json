@@ -196,7 +196,8 @@
     "grupo": "Cargas y permisos especiales",
     "resumen": "¿Puedes circular con un megatrailer sin pedir una autorización especial? Sí, pero solo si cumples todas las condiciones.",
     "fecha": "2026-12-08",
-    "publicado": false
+    "publicado": true,
+    "publicado_el": "2026-11-16"
   },
   {
     "orden": 21,
