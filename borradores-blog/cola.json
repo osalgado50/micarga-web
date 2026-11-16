@@ -206,7 +206,8 @@
     "grupo": "Cargas y permisos especiales",
     "resumen": "Mover una carga que supera las masas o dimensiones convencionales no consiste únicamente en elegir una góndola más larga. Necesitas planificar el…",
     "fecha": "2026-12-12",
-    "publicado": false
+    "publicado": true,
+    "publicado_el": "2026-11-16"
   },
   {
     "orden": 22,
