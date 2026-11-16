@@ -306,7 +306,8 @@
     "grupo": "Sanciones y controles",
     "resumen": "En 2026, los controles son más frecuentes y el margen para corregir errores es cada vez menor. Un documento incompleto, una carga mal sujeta o una…",
     "fecha": "2027-01-21",
-    "publicado": false
+    "publicado": true,
+    "publicado_el": "2026-11-16"
   },
   {
     "orden": 32,
