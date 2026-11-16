@@ -236,7 +236,8 @@
     "grupo": "Mercancías peligrosas (ADR)",
     "resumen": "Transportar mercancías peligrosas en cisterna exige mucho más que disponer de un camión y una ruta preparada. Necesitas un conductor habilitado, una…",
     "fecha": "2026-12-24",
-    "publicado": false
+    "publicado": true,
+    "publicado_el": "2026-11-16"
   },
   {
     "orden": 25,
