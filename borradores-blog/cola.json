@@ -316,7 +316,8 @@
     "grupo": "Sanciones y controles",
     "resumen": "Un error con el tacógrafo puede convertirse en una multa, una inmovilización del vehículo o un problema para la honorabilidad de tu empresa.",
     "fecha": "2027-01-25",
-    "publicado": false
+    "publicado": true,
+    "publicado_el": "2026-11-16"
   },
   {
     "orden": 33,
