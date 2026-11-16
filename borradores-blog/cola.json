@@ -146,7 +146,8 @@
     "grupo": "Montar y llevar la empresa",
     "resumen": "Trabajar por tu cuenta te da libertad. Pero no tienes por qué afrontar solo cada cambio legal, cada negociación o cada problema con un cliente.",
     "fecha": "2026-11-18",
-    "publicado": false
+    "publicado": true,
+    "publicado_el": "2026-11-16"
   },
   {
     "orden": 16,
