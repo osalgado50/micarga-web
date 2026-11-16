@@ -326,7 +326,8 @@
     "grupo": "Sanciones y controles",
     "resumen": "Transportar mercancías peligrosas exige mucho más que llevar la carga de un punto a otro. Debes cumplir el ADR, disponer de la documentación correcta,…",
     "fecha": "2027-01-29",
-    "publicado": false
+    "publicado": true,
+    "publicado_el": "2026-11-16"
   },
   {
     "orden": 34,
