@@ -296,7 +296,8 @@
     "grupo": "Tacógrafo y estiba",
     "resumen": "Una estiba deficiente puede convertir una ruta normal en una multa, una inmovilización y horas de espera en carretera. Además, si la mercancía cae o se…",
     "fecha": "2027-01-17",
-    "publicado": false
+    "publicado": true,
+    "publicado_el": "2026-11-16"
   },
   {
     "orden": 31,
