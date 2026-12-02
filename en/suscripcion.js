@@ -87,7 +87,11 @@ const ROTULOS = {
 // ---------------------------------------------------------------------------
 
 /** Móvil español a +34XXXXXXXXX, o null si no vale. Solo 6 y 7: WhatsApp no existe en fijos. */
+// Portugal (02-12-2026): +351 91/92/93/96, siempre con el prefijo.
 const normalizarTelefono = (v) => {
+  const d = (v || '').replace(/\D/g, '');
+  const pt = d.startsWith('00351') ? d.slice(5) : d.startsWith('351') ? d.slice(3) : null;
+  if (pt !== null) return /^9[1236]\d{7}$/.test(pt) ? `+351${pt}` : null;
   const limpio = (v || '').replace(/[\s-]/g, '');
   const sinPrefijo = limpio.replace(/^(\+34|0034|34)/, '');
   if (!/^[67]\d{8}$/.test(sinPrefijo)) return null;
@@ -97,7 +101,7 @@ const normalizarTelefono = (v) => {
 /** NIF, NIE o CIF español, comprobando el dígito o la letra de control. */
 const nifValido = (nif) => {
   const clean = (nif || '').trim().toUpperCase();
-  if (clean.length !== 9) return false;
+  if (clean.length !== 9) return nifPortugues(clean);
 
   if (/^[0-9XYZ][0-9]{7}[TRWAGMYFPDXBNJZSQVHLCKE]$/.test(clean)) {
     let numero = clean.slice(0, 8);
@@ -123,7 +127,21 @@ const nifValido = (nif) => {
     return control === String(ultimo) || control === letra;
   }
 
-  return false;
+  return nifPortugues(clean);
+};
+
+/**
+ * NIF/NIPC de Portugal (02-12-2026): 9 cifras, la última de control (módulo 11).
+ * Admite «PT» delante. Copia de validatePortugueseNIF (app, documentUtils.ts).
+ */
+const nifPortugues = (nif) => {
+  let n = (nif || '').toUpperCase().replace(/[\s.\-]/g, '');
+  if (n.startsWith('PT')) n = n.slice(2);
+  if (!/^[1-35-9]\d{8}$/.test(n) && !/^45\d{7}$/.test(n)) return false;
+  let suma = 0;
+  for (let i = 0; i < 8; i++) suma += Number(n[i]) * (9 - i);
+  const resto = suma % 11;
+  return (resto < 2 ? 0 : 11 - resto) === Number(n[8]);
 };
 
 /**
@@ -144,10 +162,14 @@ const problemasFacturacion = (fila) => {
     if (typeof v !== 'string' || v.trim() === '') problemas.push({ campo, motivo: 'falta' });
   }
   const vacio = (campo) => problemas.some((p) => p.campo === campo);
-  if (!vacio('codigo_postal') && !/^\d{5}$/.test(String(fila.codigo_postal).trim())) {
+  // Portugal (02-12-2026): se factura sin IVA si su NIF está en VIES (lo
+  // comprueba crear-sesion-pago). Código postal 1234-567.
+  const pais = vacio('pais') ? '' : String(fila.pais).trim().toUpperCase();
+  const cpBien = pais === 'PT' ? /^\d{4}-\d{3}$/ : /^\d{5}$/;
+  if (!vacio('codigo_postal') && !cpBien.test(String(fila.codigo_postal).trim())) {
     problemas.push({ campo: 'codigo_postal', motivo: 'formato' });
   }
-  if (!vacio('pais') && String(fila.pais).trim().toUpperCase() !== 'ES') {
+  if (!vacio('pais') && pais !== 'ES' && pais !== 'PT') {
     problemas.push({ campo: 'pais', motivo: 'formato' });
   }
   return problemas;
@@ -659,7 +681,8 @@ $('form-facturacion').addEventListener('submit', async (e) => {
   for (const campo of CAMPOS_FACTURACION) {
     fila[campo] = (form.elements[campo].value || '').trim();
   }
-  if (!nifValido(fila.nif)) {
+  const nifDeSuPais = fila.pais === 'PT' ? nifPortugues(fila.nif) : nifValido(fila.nif) && !nifPortugues(fila.nif);
+  if (!nifDeSuPais) {
     avisar('That tax ID isn\'t valid. Check that the letter matches the numbers.');
     form.elements['nif'].dataset.mal = 'si';
     return;

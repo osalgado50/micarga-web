@@ -220,7 +220,7 @@
             <label class="sus-campo">
               <span class="sus-label">Código postal</span>
               <input class="sus-input" name="codigo_postal" inputmode="numeric"
-                     maxlength="5" autocomplete="postal-code" required>
+                     maxlength="8" autocomplete="postal-code" required>
             </label>
             <label class="sus-campo sus-campo-ancho">
               <span class="sus-label">Morada</span>
@@ -236,12 +236,12 @@
             </label>
             <label class="sus-campo">
               <span class="sus-label">País</span>
-              <!-- Una sola opción, y no un campo de texto, porque el servidor
-                   solo acepta ES: la factura lleva IVA español. Un desplegable
-                   con una opción es honesto; un campo libre invita a escribir
-                   «FR» y a chocar contra un error que no se puede arreglar. -->
+              <!-- España (con IVA) o Portugal (sin IVA si su NIF está en VIES;
+                   lo comprueba el servidor al cobrar). Desplegable y no campo
+                   libre: el servidor solo acepta ES y PT. -->
               <select class="sus-input" name="pais" required>
                 <option value="ES">Espanha</option>
+                <option value="PT">Portugal</option>
               </select>
             </label>
             <label class="sus-campo sus-campo-ancho">
@@ -507,7 +507,7 @@
   </footer>
   <!-- PIE:fin -->
 
-  <script type="module" src="/pt/suscripcion.js?v=20261011a"></script>
+  <script type="module" src="/pt/suscripcion.js?v=20261202a"></script>
   <script src="/consentimiento.js?v=20261012a" defer></script>
 </body>
 </html>
