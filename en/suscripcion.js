@@ -1050,6 +1050,19 @@ const contratar = async (periodo, boton) => {
     }
     // Faltan datos fiscales: hoy lo dice `enviar-enlace-pago`, pero la puerta
     // de verdad debe ser la función que cobra (COB-30). Se atiende igual.
+    // Portugal (02-12-2026): el NIF no está en VIES, o VIES no contesta. No es
+    // un dato que falte, así que no vale el «hay algo que no cuadra».
+    if (cuerpo?.codigo === 'no-vies') {
+      const { data: { session } } = await supabase.auth.getSession();
+      mostrarPaso('paso-facturacion');
+      if (session?.user) await precargarFacturacion(session.user.id);
+      avisar('Your tax ID is not registered as an intra-EU operator in VIES, so we can\'t invoice you without VAT. If you\'ve just registered it may take a few days; message us on WhatsApp and we\'ll sort it out.', 'info');
+      return;
+    }
+    if (cuerpo?.codigo === 'vies-caido') {
+      avisar('We can\'t check your VAT number in the EU register (VIES) right now. Please try again in a few minutes.');
+      return;
+    }
     if (status === 412) {
       const { data: { session } } = await supabase.auth.getSession();
       mostrarPaso('paso-facturacion');

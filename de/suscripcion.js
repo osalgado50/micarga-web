@@ -1050,6 +1050,19 @@ const contratar = async (periodo, boton) => {
     }
     // Faltan datos fiscales: hoy lo dice `enviar-enlace-pago`, pero la puerta
     // de verdad debe ser la función que cobra (COB-30). Se atiende igual.
+    // Portugal (02-12-2026): el NIF no está en VIES, o VIES no contesta. No es
+    // un dato que falte, así que no vale el «hay algo que no cuadra».
+    if (cuerpo?.codigo === 'no-vies') {
+      const { data: { session } } = await supabase.auth.getSession();
+      mostrarPaso('paso-facturacion');
+      if (session?.user) await precargarFacturacion(session.user.id);
+      avisar('Ihre Steuernummer ist in VIES nicht als innergemeinschaftlicher Unternehmer registriert, daher können wir nicht ohne MwSt. abrechnen. Nach einer neuen Registrierung kann es einige Tage dauern; schreiben Sie uns per WhatsApp.', 'info');
+      return;
+    }
+    if (cuerpo?.codigo === 'vies-caido') {
+      avisar('Wir können Ihre USt-IdNr. im EU-Register (VIES) gerade nicht prüfen. Bitte versuchen Sie es in einigen Minuten erneut.');
+      return;
+    }
     if (status === 412) {
       const { data: { session } } = await supabase.auth.getSession();
       mostrarPaso('paso-facturacion');
