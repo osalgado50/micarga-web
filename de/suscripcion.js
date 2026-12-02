@@ -630,6 +630,10 @@ const precargarFacturacion = async (userId) => {
   for (const campo of [...CAMPOS_FACTURACION, 'email_facturacion']) {
     if (fac && typeof fac[campo] === 'string') poner(campo, fac[campo]);
   }
+  // El país es un desplegable: siempre tiene valor (España), así que `poner`
+  // no lo tocaría nunca. Se pone el guardado tal cual si es uno de los dos.
+  const pais = String(fac?.pais || '').trim().toUpperCase();
+  if (pais === 'ES' || pais === 'PT') form.elements['pais'].value = pais;
 
   if (perfil) {
     const nombreCompleto = [perfil.first_name, perfil.last_name].filter(Boolean).join(' ');
